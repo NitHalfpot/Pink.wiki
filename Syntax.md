@@ -40,7 +40,7 @@ let io = import(Pink.filesystem)
 
 Importing works similarly to Python's import system. Typically, each piece (separated by dots) is a directory name, up to the last one, which is a module name inside that directory. The `Pink` root is a major exception though, coming from a magical place in compiler-land. `PinkImplementation`, `PinkExtension` and `PinkExperimental` are also magical in the same way.
 
-> Python had a neat important system. Too bad someone stole it. -- Nit
+> Python had a neat import system. Too bad someone stole it. -- Nit
 
 # Functions
 Functions are called in the usual way.
