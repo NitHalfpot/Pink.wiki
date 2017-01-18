@@ -42,7 +42,7 @@ Importing works similarly to Python's import system. Typically, each piece (sepa
 
 > Python had a neat import system. Too bad someone stole it. -- Nit
 
-# Functions
+# Functions and methods
 Functions are called in the usual way.
 ```
 let fluffy = Cat()
@@ -69,8 +69,24 @@ let entryPoint = function() {
 }
 ```
 
-Note that `entryPoint()` is a special function that is called automatically by the runtime to start your program. You don't have to have it, but the program won't compile without it, so it's highly recommended.
+Methods can be made in exactly the same way, using `method` instead.
+```
+let entryPoint = method() {
+    # just for fun, don't do anything
+}
+```
 
+Note that `entryPoint()` is a special name that is called automatically by the runtime to start your program. You don't have to have it, but the program won't run without it, so it's highly recommended.
+
+
+# Functions vs methods
+Some languages treat functions and methods as equivalent. Others say functions are free-standing while methods are attached to some object or other. Still others forbid free-standing functions altogether in the name of "everything is an object" and make the difference academic. Pink embeds the difference in the language so everyone knows the difference.
+
+Functions are somewhat like functions in the mathematical sense: You give them some input and they spit out some output. Unlike functions in other languages, functions here are forbidden from accessing any kind of global state. No writing at all, and no reading either for that matter. No side effects, ever. They're extremely strict, but the trade-off is they're easy to reason about.
+
+Note that a function can mutate anything it makes to its heart's content. It can also mutate anything returned to it by things it called. It just can't mutate global state. This restriction means functions can only call other functions though, since only functions have this strict no-side-effects rule.
+
+Methods are just functions without the restriction. They can access global state and call anything they want without concern for the consequences. That makes them more powerful, but also harder to reason about. For this reason, some parts of the language demand functions and reject methods.
 
 # If statements
 `if` statements are the usual standard fare.
@@ -80,10 +96,10 @@ if (powderKegIsFull) {
 }
 ```
 
-Note that the expression inside the parenthesis must be a function (see functions vs methods).
+Note that since having side effects in an `if` statement's condition tends to be hard to reason about, they're forbidden. The condition has to be something you could put into a function.
 
 # Loops
-There's only one kind of loop, but it can behave like any of the usual loops. A single boolean statement produces a while loop:
+There's only one kind of loop, but it can behave like any of the usual loops. A single boolean statement produces a `while` loop, and has the same function requirement as `if` statements:
 ```
 # while (shouldLoop)
 loop (shouldLoop) {
@@ -91,7 +107,7 @@ loop (shouldLoop) {
 }
 ```
 
-Using `in` produces a foreach loop:
+Using `in` produces a `foreach` loop:
 ```
 # foreach (blade in lawn)
 loop (blade in lawn) {
@@ -115,7 +131,7 @@ loop (index in collection.count) {
 }
 ```
 
-do...while loops can be constructed using `once`. `once` is always true on the first run through the loop, and false for the rest.
+`do...while` loops can be constructed using `once`. `once` is always true on the first run through the loop, and false for the rest.
 ```
 # do...while (shouldLoop)
 loop (once or shouldLoop) {
