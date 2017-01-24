@@ -1,5 +1,5 @@
 # Comments
-Comments start with `# ` (note the space) and last until the end of the line.
+Comments start with `# ` (hash-space) and last until the end of the line.
 ```
 # this is a comment
 this isn't
